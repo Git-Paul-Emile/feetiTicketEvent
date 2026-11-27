@@ -11,7 +11,7 @@ type Props = {
   searchParams: Promise<{ preview?: string }>;
 };
 
-const STORE_URL = (process.env.FEETI_STORE_URL || "https://feeti.io").replace(/\/$/, "");
+const STORE_URL = (process.env.FEETI_STORE_URL || "https://www.feetistore.com").replace(/\/$/, "");
 
 // Une seule requête API par rendu (metadata + page)
 const load = cache((slug: string, preview?: string) => fetchEventPage(slug, preview));

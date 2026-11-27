@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Routage par sous-domaine : kora-fest-2026.feeti.io/ → /e/kora-fest-2026 (réécriture interne).
+ * Routage par sous-domaine : kora-fest-2026.feetistore.com/ → /e/kora-fest-2026 (réécriture interne).
  * En local : kora-fest-2026.localhost:3100 (Chrome/Edge résolvent *.localhost sans DNS).
  */
-const ROOT_DOMAIN = (process.env.EVENT_PAGES_ROOT_DOMAIN || "feeti.io").toLowerCase();
-const STORE_URL = process.env.FEETI_STORE_URL || `https://${ROOT_DOMAIN}`;
+const ROOT_DOMAIN = (process.env.EVENT_PAGES_ROOT_DOMAIN || "feetistore.com").toLowerCase();
+const STORE_URL = process.env.FEETI_STORE_URL || "https://www.feetistore.com";
 const NON_EVENT_SUBDOMAINS = new Set(["www", "app", "api", "play", "store", "admin"]);
 const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
@@ -14,7 +14,7 @@ function subdomainOf(host: string): string | null {
   for (const root of [ROOT_DOMAIN, "localhost"]) {
     if (hostname.endsWith(`.${root}`)) {
       const label = hostname.slice(0, -(root.length + 1));
-      return LABEL.test(label) ? label : null; // un seul niveau : a.b.feeti.io refusé
+      return LABEL.test(label) ? label : null; // un seul niveau : a.b.feetistore.com refusé
     }
   }
   return null;

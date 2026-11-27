@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const STORE_URL = (process.env.FEETI_STORE_URL || "https://feeti.io").replace(/\/$/, "");
+const STORE_URL = (process.env.FEETI_STORE_URL || "https://www.feetistore.com").replace(/\/$/, "");
 
 /** Bandeau supérieur commun : logo officiel Fééti (retour au site) et action à droite. */
 export function BrandHeader({ children }: { children?: ReactNode }) {

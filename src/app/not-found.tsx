@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const STORE_URL = (process.env.FEETI_STORE_URL || "https://feeti.io").replace(/\/$/, "");
+const STORE_URL = (process.env.FEETI_STORE_URL || "https://www.feetistore.com").replace(/\/$/, "");
 
 export default function NotFound() {
   return (
